@@ -24,3 +24,10 @@ def test_validate_report_invalid_json(tmp_path):
 def test_validate_report_file_not_found():
     with pytest.raises(FileNotFoundError):
         validate_report("non_existent_file.json")
+
+def test_validate_report_is_a_directory(tmp_path):
+    d = tmp_path / "sub_dir"
+    d.mkdir()
+
+    with pytest.raises(IsADirectoryError):
+        validate_report(str(d))
