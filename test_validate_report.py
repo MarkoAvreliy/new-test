@@ -9,7 +9,7 @@ def test_validate_report_valid_json(tmp_path):
     data = {"key": "value"}
     p.write_text(json.dumps(data))
 
-    result = validate_report(str(p))
+    result = validate_report(p)
     assert result == data
 
 def test_validate_report_invalid_json(tmp_path):
@@ -19,7 +19,7 @@ def test_validate_report_invalid_json(tmp_path):
     p.write_text("{ invalid json }")
 
     with pytest.raises(json.JSONDecodeError):
-        validate_report(str(p))
+        validate_report(p)
 
 def test_validate_report_file_not_found():
     with pytest.raises(FileNotFoundError):
